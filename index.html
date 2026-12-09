@@ -134,7 +134,7 @@ footer a{color:var(--brown)}
 .splash>*{position:relative}.splash .med{position:absolute}
 .splash .sw{width:min(260px,66vw)}
 .splash.out{opacity:0;transform:scale(1.06);pointer-events:none}
-.tap{margin-top:1rem;border:2px solid var(--olive);border-radius:999px;padding:.1rem 1.4rem;background:var(--paper);color:var(--olive)}
+.tap{position:relative;top:auto;margin:.5rem 0 1rem;align-self:center;text-align:center;border:2px solid var(--olive);border-radius:999px;padding:.1rem 1.4rem;background:var(--paper);color:var(--olive)}
 .trail{position:fixed;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border:1.5px solid var(--olive);border-radius:50%;pointer-events:none;z-index:200;opacity:0;transition:opacity .3s,width .3s,height .3s,margin .3s,background-color .3s}
 .trail.on{opacity:.8}.trail.big{width:54px;height:54px;margin:-27px 0 0 -27px;background:rgba(159,176,138,.25)}
 .rip{position:fixed;width:12px;height:12px;margin:-6px 0 0 -6px;border:2px solid var(--olive);border-radius:50%;pointer-events:none;z-index:199;animation:rip .9s ease-out forwards}
@@ -186,7 +186,6 @@ footer a{color:var(--brown)}
 <body>
 <div class="bgimg" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="swan" viewBox="0 0 160 120"><path d="M0 112q10-5 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" fill="none" stroke="#9fb08a" stroke-width="1.4"/><path d="M8 70C20 56 46 62 62 58C80 54 104 56 118 70C126 80 120 100 96 104C70 108 30 106 14 92C8 86 6 78 8 70Z" fill="#fffdf5" stroke="#6f7f55" stroke-width="2"/><path d="M30 84C48 66 82 66 104 82C90 92 54 96 30 84Z" fill="#fffdf5" stroke="#6f7f55" stroke-width="1.4"/><path d="M44 80C52 78 60 78 66 80M58 86C66 82 78 82 86 84" stroke="#9fb08a" stroke-width="1.1" fill="none"/><path d="M112 66C130 62 136 44 124 32C114 22 118 12 130 12" fill="none" stroke="#6f7f55" stroke-width="12" stroke-linecap="round"/><path d="M112 66C130 62 136 44 124 32C114 22 118 12 130 12" fill="none" stroke="#fffdf5" stroke-width="8.5" stroke-linecap="round"/><ellipse cx="131" cy="13" rx="7" ry="5.5" fill="#fffdf5" stroke="#6f7f55" stroke-width="1.8"/><path d="M137 12L152 16L137 18Z" fill="#b59a5a" stroke="#6f7f55" stroke-width="1"/><circle cx="132" cy="12" r="1.4" fill="#7b4f3c"/></symbol></defs></svg>
-<button class="splash" id="splash" aria-label="Pencét pikeun lebet"><svg class="med" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="100" cy="100" r="96"/><ellipse cx="100" cy="55" rx="28" ry="45"/><ellipse cx="100" cy="145" rx="28" ry="45"/><ellipse cx="55" cy="100" rx="45" ry="28"/><ellipse cx="145" cy="100" rx="45" ry="28"/><circle cx="100" cy="100" r="9"/></g></svg><svg class="sw" viewBox="0 0 160 120" aria-hidden="true"><use href="#swan"/></svg><h1>Aline Sadira</h1><span>portofolio basa sunda</span><span class="tap">pencét pikeun lebet</span></button>
 <div class="frame">
 <div class="ban"><svg class="scene" viewBox="0 0 1000 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6e3da"/><stop offset="1" stop-color="#f5f0da"/></linearGradient></defs>
 <rect width="1000" height="240" fill="url(#sk)"/>
@@ -518,8 +517,6 @@ document.querySelectorAll('.pic input').forEach(inp=>inp.addEventListener('chang
   const r=new FileReader();r.onload=()=>{const l=inp.parentElement;l.querySelector('img').src=r.result;l.classList.add('has')};
   r.readAsDataURL(f);
 }));
-const sp=document.getElementById('splash');
-sp.onclick=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),RM?0:950)};
 /* carousel */
 function mkCar(id,au){const car=document.getElementById(id),tr=car.querySelector('.track'),sl=[...tr.children],dt=car.querySelector('.dots');let i=0,t;
 sl.forEach((_,k)=>{const d=document.createElement('i');d.onclick=()=>go(k);dt.append(d)});
